@@ -1,5 +1,7 @@
 /* ブロック崩し画面の見た目（色・大きさ・並べ方）。動きには関係しない。 */
 * { box-sizing: border-box; }
+/* スマートフォンのプルダウン更新・オーバースクロールを無効化する */
+html, body { overscroll-behavior: none; }
 body { margin: 0; font-family: system-ui, sans-serif; background: #0f172a; color: #e2e8f0; }
 .wrap { max-width: 520px; margin: 24px auto; padding: 0 16px; }
 h1 { font-size: 1.4rem; text-align: center; letter-spacing: .08em; }
