@@ -6,7 +6,6 @@
 - サーバー（FastAPI）は `GET /api/scores`（上位10件・0点は除外）と `POST /api/scores`（`name`・`score`）だけを提供する
 - データ形式は旧リポジトリ `aws-app-template` と互換（移行前のハイスコアをそのまま表示する）
 - スコアはクライアントの自己申告で、改ざん対策はしていない（練習用アプリのため）
-- 現在は app-hosting-kit の v1 タグ作成前のため、`develop` を参照している
 
 ## 構成
 
