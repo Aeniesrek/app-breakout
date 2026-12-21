@@ -1,0 +1,35 @@
+/* ブロック崩し画面の見た目（色・大きさ・並べ方）。動きには関係しない。 */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #0f172a; color: #e2e8f0; }
+.wrap { max-width: 520px; margin: 24px auto; padding: 0 16px; }
+h1 { font-size: 1.4rem; text-align: center; letter-spacing: .08em; }
+h2 { font-size: 1rem; margin-top: 24px; }
+
+/* 点数などの表示を横一列に並べる */
+.hud { display: flex; justify-content: space-between; font-family: ui-monospace, monospace; margin-bottom: 6px; }
+.hud b { color: #facc15; }
+
+/* ゲーム画面。canvas は横幅いっぱいに縮む（スマホ対応）。案内文は中央に重ねる */
+.stage { position: relative; }
+#game { display: block; width: 100%; height: auto; background: #020617; border-radius: 8px; touch-action: none; }
+.status { position: absolute; inset: 0; margin: 0; display: flex; align-items: center; justify-content: center;
+          text-align: center; padding: 16px; pointer-events: none; font-weight: bold; text-shadow: 0 0 6px #000; }
+.status:empty { display: none; }
+.help { font-size: .8rem; color: #94a3b8; text-align: center; margin: 6px 0 0; }
+
+/* ハイスコア登録欄。hidden 属性が付いているあいだは必ず隠す（display: flex が hidden に勝ってしまうため） */
+.submit[hidden] { display: none; }
+.submit { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 16px; }
+.submit label { width: 100%; font-size: .85rem; }
+.submit input { flex: 1; min-width: 0; font-size: 1rem; padding: 8px; border: 0; border-radius: 6px; }
+button { font-size: 1rem; padding: 8px 14px; border: 0; border-radius: 6px; background: #f59e0b; color: #111827; cursor: pointer; }
+button.secondary { background: #475569; color: #fff; }
+button:hover { filter: brightness(1.1); }
+.result { min-height: 1.2em; font-size: .9rem; color: #86efac; }
+.result.error { color: #fca5a5; }
+
+/* ランキング */
+.ranking ol { padding-left: 2em; margin: 0; }
+.ranking li { background: #1e293b; margin-bottom: 4px; padding: 6px 10px; border-radius: 6px; font-family: ui-monospace, monospace; }
+.muted { color: #94a3b8; font-size: .85rem; }
+footer { margin-top: 16px; text-align: center; font-size: .75rem; color: #64748b; }

@@ -1,0 +1,58 @@
+<!doctype html>
+<!--
+  ブロック崩しの画面（HTML）。ここには「部品の配置」だけを書く。
+    見た目（色・大きさ） → style.css
+    動き（ゲーム・ランキング） → app.js
+-->
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AWS Breakout</title>
+  <!-- アイコン画像は用意しない（ブラウザが /favicon.ico を探して 404 になるのを防ぐ） -->
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="wrap">
+    <h1>AWS Breakout</h1>
+
+    <!-- 点数・残機・レベルの表示 -->
+    <div class="hud">
+      <span>SCORE <b id="score">0</b></span>
+      <span>LIFE <b id="lives">3</b></span>
+      <span>LEVEL <b id="level">1</b></span>
+    </div>
+
+    <!-- ゲーム画面。canvas ＝ JavaScript で絵を描くための「キャンバス」 -->
+    <div class="stage">
+      <canvas id="game" width="480" height="360" aria-label="ブロック崩しのゲーム画面"></canvas>
+      <!-- 状態の案内（スタート待ち・一時停止など）。ゲーム画面の上に重ねて表示する -->
+      <p id="status" class="status" role="status">スペースキー か クリック でスタート</p>
+    </div>
+    <p class="help">← → キー / マウス / 指でバーを動かす・P で一時停止</p>
+
+    <!-- ゲームオーバー後のハイスコア登録欄（最初は隠しておく） -->
+    <form id="submit-form" class="submit" hidden>
+      <label for="player-name">名前（12文字まで）</label>
+      <input id="player-name" name="name" type="text" maxlength="12" autocomplete="nickname" required>
+      <button id="btn-submit" type="submit">ハイスコア登録</button>
+      <button id="btn-retry" type="button" class="secondary">もう一度</button>
+    </form>
+    <!-- 登録結果・エラーの表示欄。role="alert" で読み上げソフトにも伝わる -->
+    <p id="submit-result" class="result" role="alert"></p>
+
+    <!-- ランキング。app.js がサーバーから取ってきて <li> を並べる -->
+    <section class="ranking">
+      <h2>ランキング TOP10</h2>
+      <p id="ranking-status" class="muted"></p>
+      <ol id="ranking"></ol>
+    </section>
+
+    <!-- バージョン表示（どのコミットが動いているか） -->
+    <footer id="version"></footer>
+  </main>
+  <!-- 動きのプログラム。部品を読み込んだ後に実行するため、最後に置く -->
+  <script src="/static/app.js"></script>
+</body>
+</html>
